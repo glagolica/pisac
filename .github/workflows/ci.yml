@@ -101,11 +101,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
+      - uses: oven-sh/setup-bun@v2
       - run: cargo build --release
-      - name: Run pisac on examples
-        run: |
-          ./target/release/pisac ./examples/input ./examples/output --verbose
-      - name: Verify output
-        run: |
-          test -f ./examples/output/sample.md.html
-          echo "Integration test passed!"
+      - name: Install script dependencies
+        run: cd scripts && bun install
+      - name: Run e2e tests
+        run: bun run scripts/e2e.ts
