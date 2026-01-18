@@ -1,0 +1,273 @@
+<div class="pisac" data-filepath="examples/input/NotificationService.java" data-type="java" data-lines="481" data-nodes="273">
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Service for sending notifications across multiple channels.</p>
+    <p>Supports email, SMS, push notifications, and webhook delivery.</p>
+    <p>Handles templating, delivery tracking, and retry logic.</p>
+    <p>&lt;h2&gt;Usage Example&lt;/h2&gt;</p>
+    <pre><code>{@code
+NotificationService service = new NotificationService(config);
+
+Notification notification = Notification.builder()
+.recipient(&quot;user@example.com&quot;)
+.channel(Channel.EMAIL)
+.template(&quot;welcome&quot;)
+.data(Map.of(&quot;name&quot;, &quot;John&quot;))
+.build();
+
+DeliveryResult result = service.send(notification);
+System.out.println(&quot;Sent: &quot; + result.getId());
+}
+</code></pre>
+</p>
+    <p></p>
+    <p></p>
+    <p></p>
+    <p></p>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Available notification channels.</p>
+</p>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Email notifications via SMTP or API.</p>
+</p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>SMS text messages.</p>
+</p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Mobile push notifications (iOS/Android).</p>
+</p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>HTTP webhook callbacks.</p>
+</p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>In-app notifications.</p>
+</p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Priority levels for notification delivery.</p>
+    <p>Higher priority notifications are processed first and may</p>
+    <p>bypass rate limits in certain configurations.</p>
+</p>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>System-critical notifications (security alerts, etc.).</p>
+</p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Important user-facing notifications.</p>
+</p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Standard notifications (default).</p>
+</p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Non-urgent, can be batched or delayed.</p>
+</p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Delivery status for tracking notification progress.</p>
+</p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Notification is queued for delivery.</p>
+</p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Currently being processed.</p>
+</p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Successfully delivered.</p>
+</p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Delivery failed, may be retried.</p>
+</p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Delivery permanently failed after all retries.</p>
+</p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Cancelled before delivery.</p>
+</p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Represents a notification to be sent.</p>
+</p>
+    <div class="doc-param"><span class="param-name">id</span> - Unique notification identifier</div>
+    <div class="doc-param"><span class="param-name">recipient</span> - Target recipient (email, phone, device token, etc.)</div>
+    <div class="doc-param"><span class="param-name">channel</span> - Delivery channel</div>
+    <div class="doc-param"><span class="param-name">template</span> - Template name for content generation</div>
+    <div class="doc-param"><span class="param-name">data</span> - Template variables</div>
+    <div class="doc-param"><span class="param-name">priority</span> - Delivery priority</div>
+    <div class="doc-param"><span class="param-name">scheduledAt</span> - When to send (null for immediate)</div>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Creates a builder for constructing notifications.</p>
+</p>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Builder for {@link Notification} instances.</p>
+    <p>Provides a fluent API for constructing notifications with</p>
+    <p>validation on build.</p>
+</p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Sets the notification recipient.</p>
+</p>
+    <div class="doc-param"><span class="param-name">recipient</span> - Target recipient identifier</div>
+    <p></p>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Sets the delivery channel.</p>
+</p>
+    <div class="doc-param"><span class="param-name">channel</span> - Notification channel</div>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Sets the template name.</p>
+</p>
+    <div class="doc-param"><span class="param-name">template</span> - Name of the template to use</div>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Sets template data variables.</p>
+</p>
+    <div class="doc-param"><span class="param-name">data</span> - Map of template variables</div>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Sets the delivery priority.</p>
+</p>
+    <div class="doc-param"><span class="param-name">priority</span> - Notification priority</div>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Schedules the notification for future delivery.</p>
+</p>
+    <div class="doc-param"><span class="param-name">scheduledAt</span> - When to send the notification</div>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Builds the notification instance.</p>
+</p>
+    <p></p>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Result of a notification delivery attempt.</p>
+</p>
+    <div class="doc-param"><span class="param-name">id</span> - Notification ID</div>
+    <div class="doc-param"><span class="param-name">status</span> - Current delivery status</div>
+    <div class="doc-param"><span class="param-name">deliveredAt</span> - When delivered (if successful)</div>
+    <div class="doc-param"><span class="param-name">failureReason</span> - Reason for failure (if failed)</div>
+    <div class="doc-param"><span class="param-name">retryCount</span> - Number of retry attempts</div>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Checks if delivery was successful.</p>
+</p>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Checks if delivery can be retried.</p>
+</p>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Creates a new notification service.</p>
+</p>
+    <div class="doc-param"><span class="param-name">config</span> - Service configuration</div>
+    <p></p>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Sends a notification synchronously.</p>
+    <p>Blocks until the notification is delivered or fails.</p>
+    <p>For non-blocking delivery, use {@link #sendAsync(Notification)}.</p>
+</p>
+    <div class="doc-param"><span class="param-name">notification</span> - The notification to send</div>
+    <p></p>
+    <p></p>
+    <p></p>
+    <p></p>
+    <p></p>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Sends a notification asynchronously.</p>
+    <p>Returns immediately with a future that completes when delivery</p>
+    <p>is finished or fails.</p>
+</p>
+    <div class="doc-param"><span class="param-name">notification</span> - The notification to send</div>
+    <p></p>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Sends multiple notifications in a batch.</p>
+    <p>Optimizes delivery by batching requests to the same channel.</p>
+    <p>Failed notifications are collected and returned separately.</p>
+</p>
+    <div class="doc-param"><span class="param-name">notifications</span> - List of notifications to send</div>
+    <p></p>
+    <p></p>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Sends multiple notifications asynchronously.</p>
+</p>
+    <div class="doc-param"><span class="param-name">notifications</span> - List of notifications to send</div>
+    <p></p>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Retrieves the delivery status of a notification.</p>
+</p>
+    <div class="doc-param"><span class="param-name">notificationId</span> - The notification ID to check</div>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Cancels a pending notification.</p>
+    <p>Only notifications with status {@link DeliveryStatus#PENDING}</p>
+    <p>can be cancelled.</p>
+</p>
+    <div class="doc-param"><span class="param-name">notificationId</span> - The notification ID to cancel</div>
+    <p></p>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Validates a notification before sending.</p>
+</p>
+    <div class="doc-param"><span class="param-name">notification</span> - Notification to validate</div>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Result of a batch notification operation.</p>
+</p>
+    <div class="doc-param"><span class="param-name">successful</span> - List of successfully delivered notifications</div>
+    <div class="doc-param"><span class="param-name">failed</span> - List of failed notifications with reasons</div>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Gets the total number of notifications processed.</p>
+</p>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-javadoc">
+    <p>    <p>Gets the success rate as a percentage.</p>
+</p>
+    <p></p>
+  </div>
+
+</div>

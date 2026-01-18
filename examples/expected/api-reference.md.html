@@ -1,0 +1,361 @@
+<div class="pisac" data-filepath="examples/input/api-reference.md" data-type="markdown" data-lines="406" data-nodes="340">
+  <h1>API Reference</h1>
+  <p>Complete API documentation for the REST endpoints.</p>
+  <nav class="toc" data-toc></nav>
+  <h2>Overview</h2>
+  <p>Base URL: <code>https://api.example.com/v1</code></p>
+  <p>All requests must include authentication headers.</p>
+  <div class="alert alert-important" role="alert">
+    <p>API keys should be kept secret and never exposed in client-side code.</p>
+  </div>
+  <h2>Authentication</h2>
+  <h3>API Key Authentication</h3>
+  <p>Include your API key in the request header:</p>
+  <pre><code class="language-http">Authorization: Bearer your_api_key_here
+</code></pre>
+  <h3>OAuth 2.0</h3>
+  <p>For user-scoped operations, use OAuth 2.0:</p>
+  <pre class="line-numbers"><code class="language-javascript">const response = await fetch(&quot;/oauth/token&quot;, {
+  method: &quot;POST&quot;,
+  headers: { &quot;Content-Type&quot;: &quot;application/json&quot; },
+  body: JSON.stringify({
+    grant_type: &quot;authorization_code&quot;,
+    code: authCode,
+    redirect_uri: &quot;https://yourapp.com/callback&quot;,
+  }),
+});
+</code></pre>
+  <div class="alert alert-note" role="alert">
+    <p>Access tokens expire after 1 hour. Use refresh tokens for long-lived sessions.</p>
+  </div>
+  <h2>Users</h2>
+  <h3>List Users</h3>
+  <pre><code class="language-http">GET /users
+</code></pre>
+  <p><strong>Query Parameters:</strong></p>
+  <table>
+    <thead>
+      <tr>
+        <th>Parameter</th>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>page</code></td>
+        <td>integer</td>
+        <td>Page number (default: 1)</td>
+      </tr>
+      <tr>
+        <td><code>limit</code></td>
+        <td>integer</td>
+        <td>Items per page (default: 20, max: 100)</td>
+      </tr>
+      <tr>
+        <td><code>sort</code></td>
+        <td>string</td>
+        <td>Sort field (created_at, name, email)</td>
+      </tr>
+      <tr>
+        <td><code>order</code></td>
+        <td>string</td>
+        <td>Sort order (asc, desc)</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><strong>Response:</strong></p>
+  <pre class="line-numbers" data-line="3-8"><code class="language-json">{
+  &quot;data&quot;: [
+    {
+      &quot;id&quot;: &quot;usr_123abc&quot;,
+      &quot;email&quot;: &quot;user@example.com&quot;,
+      &quot;name&quot;: &quot;John Doe&quot;,
+      &quot;created_at&quot;: &quot;2024-01-15T10:30:00Z&quot;
+    }
+  ],
+  &quot;meta&quot;: {
+    &quot;total&quot;: 150,
+    &quot;page&quot;: 1,
+    &quot;limit&quot;: 20
+  }
+}
+</code></pre>
+  <h3>Get User</h3>
+  <pre><code class="language-http">GET /users/{id}
+</code></pre>
+  <p><strong>Path Parameters:</strong></p>
+  <table>
+    <thead>
+      <tr>
+        <th>Parameter</th>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>id</code></td>
+        <td>string</td>
+        <td>User ID</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><strong>Response:</strong></p>
+  <pre class="line-numbers"><code class="language-json">{
+  &quot;id&quot;: &quot;usr_123abc&quot;,
+  &quot;email&quot;: &quot;user@example.com&quot;,
+  &quot;name&quot;: &quot;John Doe&quot;,
+  &quot;role&quot;: &quot;admin&quot;,
+  &quot;created_at&quot;: &quot;2024-01-15T10:30:00Z&quot;,
+  &quot;updated_at&quot;: &quot;2024-01-20T15:45:00Z&quot;
+}
+</code></pre>
+  <div class="alert alert-tip" role="alert">
+    <p>Use the <code>expand</code> query parameter to include related resources:</p>
+    <p><code>GET /users/usr_123?expand=orders,addresses</code></p>
+  </div>
+  <h3>Create User</h3>
+  <pre><code class="language-http">POST /users
+</code></pre>
+  <p><strong>Request Body:</strong></p>
+  <pre class="line-numbers"><code class="language-json">{
+  &quot;email&quot;: &quot;newuser@example.com&quot;,
+  &quot;name&quot;: &quot;Jane Smith&quot;,
+  &quot;password&quot;: &quot;secure_password_123&quot;,
+  &quot;role&quot;: &quot;member&quot;
+}
+</code></pre>
+  <p><strong>Response:</strong> <code>201 Created</code></p>
+  <pre><code class="language-json">{
+  &quot;id&quot;: &quot;usr_456def&quot;,
+  &quot;email&quot;: &quot;newuser@example.com&quot;,
+  &quot;name&quot;: &quot;Jane Smith&quot;,
+  &quot;role&quot;: &quot;member&quot;,
+  &quot;created_at&quot;: &quot;2024-01-25T08:00:00Z&quot;
+}
+</code></pre>
+  <div class="alert alert-warning" role="alert">
+    <p>Passwords must be at least 12 characters and include:</p>
+    <ul>
+      <li>Uppercase and lowercase letters</li>
+      <li>At least one number</li>
+      <li>At least one special character</li>
+    </ul>
+  </div>
+  <h3>Update User</h3>
+  <pre><code class="language-http">PATCH /users/{id}
+</code></pre>
+  <p><strong>Request Body:</strong></p>
+  <pre><code class="language-json">{
+  &quot;name&quot;: &quot;Jane Doe&quot;,
+  &quot;role&quot;: &quot;admin&quot;
+}
+</code></pre>
+  <div class="alert alert-caution" role="alert">
+    <p>Changing a user&#39;s role may affect their access to resources.</p>
+    <p>This action is logged for audit purposes.</p>
+  </div>
+  <h3>Delete User</h3>
+  <pre><code class="language-http">DELETE /users/{id}
+</code></pre>
+  <p><strong>Response:</strong> <code>204 No Content</code></p>
+  <h2>Orders</h2>
+  <h3>Order Lifecycle</h3>
+  <div class="steps">
+  </div>
+  <h3>Create Order</h3>
+  <pre><code class="language-http">POST /orders
+</code></pre>
+  <p><strong>Request Body:</strong></p>
+  <pre class="line-numbers" data-line="4-12"><code class="language-json">{
+  &quot;user_id&quot;: &quot;usr_123abc&quot;,
+  &quot;currency&quot;: &quot;USD&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;product_id&quot;: &quot;prod_abc123&quot;,
+      &quot;quantity&quot;: 2,
+      &quot;unit_price&quot;: 1999
+    },
+    {
+      &quot;product_id&quot;: &quot;prod_def456&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;unit_price&quot;: 4999
+    }
+  ],
+  &quot;shipping_address&quot;: {
+    &quot;line1&quot;: &quot;123 Main St&quot;,
+    &quot;city&quot;: &quot;San Francisco&quot;,
+    &quot;state&quot;: &quot;CA&quot;,
+    &quot;postal_code&quot;: &quot;94102&quot;,
+    &quot;country&quot;: &quot;US&quot;
+  }
+}
+</code></pre>
+  <div class="alert alert-note" role="alert">
+    <p>Prices are in cents (smallest currency unit).</p>
+    <p>$19.99 = 1999 cents.</p>
+  </div>
+  <h4>Pending → Paid</h4>
+  <pre><code class="language-http">POST /orders/{id}/pay
+</code></pre>
+  <pre><code class="language-json">{
+  &quot;payment_method_id&quot;: &quot;pm_card_visa&quot;,
+  &quot;amount&quot;: 8997
+}
+</code></pre>
+  <h4>Paid → Shipped</h4>
+  <pre><code class="language-http">POST /orders/{id}/ship
+</code></pre>
+  <pre><code class="language-json">{
+  &quot;carrier&quot;: &quot;ups&quot;,
+  &quot;tracking_number&quot;: &quot;1Z999AA10123456784&quot;
+}
+</code></pre>
+  <h4>Cancel Order</h4>
+  <pre><code class="language-http">POST /orders/{id}/cancel
+</code></pre>
+  <pre><code class="language-json">{
+  &quot;reason&quot;: &quot;customer_request&quot;,
+  &quot;refund&quot;: true
+}
+</code></pre>
+  <h2>Webhooks</h2>
+  <h3>Setting Up Webhooks</h3>
+  <p>Register a webhook endpoint to receive real-time events:</p>
+  <pre><code class="language-http">POST /webhooks
+</code></pre>
+  <pre class="line-numbers"><code class="language-json">{
+  &quot;url&quot;: &quot;https://yourapp.com/webhooks/handler&quot;,
+  &quot;events&quot;: [&quot;order.created&quot;, &quot;order.paid&quot;, &quot;order.shipped&quot;, &quot;user.created&quot;],
+  &quot;secret&quot;: &quot;whsec_your_webhook_secret&quot;
+}
+</code></pre>
+  <h3>Webhook Payload</h3>
+  <pre class="line-numbers" data-line="2,7-10"><code class="language-json">{
+  &quot;id&quot;: &quot;evt_1234567890&quot;,
+  &quot;type&quot;: &quot;order.paid&quot;,
+  &quot;created_at&quot;: &quot;2024-01-25T10:30:00Z&quot;,
+  &quot;data&quot;: {
+    &quot;object&quot;: {
+      &quot;id&quot;: &quot;ord_abc123&quot;,
+      &quot;status&quot;: &quot;paid&quot;,
+      &quot;amount&quot;: 8997,
+      &quot;currency&quot;: &quot;USD&quot;
+    }
+  }
+}
+</code></pre>
+  <h3>Verifying Signatures</h3>
+  <p>Always verify webhook signatures:</p>
+  <pre class="line-numbers" data-line="5-8"><code class="language-javascript">const crypto = require(&quot;crypto&quot;);
+
+function verifyWebhook(payload, signature, secret) {
+  const expected = crypto
+    .createHmac(&quot;sha256&quot;, secret)
+    .update(payload)
+    .digest(&quot;hex&quot;);
+  return crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expected));
+}
+</code></pre>
+  <div class="alert alert-important" role="alert">
+    <p>Always use constant-time comparison (<code>timingSafeEqual</code>) to prevent</p>
+    <p>timing attacks when verifying signatures.</p>
+  </div>
+  <h2>Error Handling</h2>
+  <h3>Error Response Format</h3>
+  <pre class="line-numbers"><code class="language-json">{
+  &quot;error&quot;: {
+    &quot;code&quot;: &quot;invalid_request&quot;,
+    &quot;message&quot;: &quot;The request body is missing required field: email&quot;,
+    &quot;details&quot;: [
+      {
+        &quot;field&quot;: &quot;email&quot;,
+        &quot;issue&quot;: &quot;required&quot;
+      }
+    ],
+    &quot;request_id&quot;: &quot;req_abc123xyz&quot;
+  }
+}
+</code></pre>
+  <h3>Error Codes</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Code</th>
+        <th>HTTP Status</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>invalid_request</code></td>
+        <td>400</td>
+        <td>Malformed request</td>
+      </tr>
+      <tr>
+        <td><code>authentication_failed</code></td>
+        <td>401</td>
+        <td>Invalid credentials</td>
+      </tr>
+      <tr>
+        <td><code>permission_denied</code></td>
+        <td>403</td>
+        <td>Insufficient permissions</td>
+      </tr>
+      <tr>
+        <td><code>not_found</code></td>
+        <td>404</td>
+        <td>Resource doesn&#39;t exist</td>
+      </tr>
+      <tr>
+        <td><code>rate_limited</code></td>
+        <td>429</td>
+        <td>Too many requests</td>
+      </tr>
+      <tr>
+        <td><code>internal_error</code></td>
+        <td>500</td>
+        <td>Server error</td>
+      </tr>
+    </tbody>
+  </table>
+  <h2>Rate Limiting</h2>
+  <p>API requests are rate limited per API key:</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Plan</th>
+        <th>Requests/minute</th>
+        <th>Requests/day</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Free</td>
+        <td>60</td>
+        <td>1,000</td>
+      </tr>
+      <tr>
+        <td>Pro</td>
+        <td>600</td>
+        <td>50,000</td>
+      </tr>
+      <tr>
+        <td>Enterprise</td>
+        <td>6,000</td>
+        <td>Unlimited</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>Rate limit headers:</p>
+  <pre><code class="language-http">X-RateLimit-Limit: 60
+X-RateLimit-Remaining: 45
+X-RateLimit-Reset: 1706180400
+</code></pre>
+  <div class="alert alert-tip" role="alert">
+    <p>Implement exponential backoff when you receive a 429 response.</p>
+    <p>Start with a 1-second delay and double it on each retry.</p>
+  </div>
+
+</div>

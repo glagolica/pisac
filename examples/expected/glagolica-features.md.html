@@ -1,0 +1,256 @@
+<div class="pisac" data-filepath="examples/input/glagolica-features.md" data-type="markdown" data-lines="312" data-nodes="248">
+  <script type="application/yaml" class="frontmatter">title: Glagolica Flavor Features
+author: Glagolica
+version: 1.0.0</script>
+  <h1>Glagolica Markdown Flavor</h1>
+  <p>This document demonstrates all extended markdown features supported by Glagolica.</p>
+  <h2>Alert Blockquotes</h2>
+  <p>GitHub-style alert callouts for important information:</p>
+  <div class="alert alert-note" role="alert">
+    <p>Highlights information that users should take into account, even when skimming.</p>
+    <p>This is a multi-line note with <strong>bold</strong> and <em>italic</em> text.</p>
+  </div>
+  <div class="alert alert-tip" role="alert">
+    <p>Optional information to help a user be more successful.</p>
+    <p>Use tips for shortcuts and best practices.</p>
+  </div>
+  <div class="alert alert-important" role="alert">
+    <p>Crucial information necessary for users to succeed.</p>
+    <p>Don&#39;t skip this section!</p>
+  </div>
+  <div class="alert alert-warning" role="alert">
+    <p>Critical content demanding immediate user attention due to potential risks.</p>
+    <p>Proceed with caution when modifying configuration files.</p>
+  </div>
+  <div class="alert alert-caution" role="alert">
+    <p>Negative potential consequences of an action.</p>
+    <p>This operation cannot be undone. Make sure to backup your data first.</p>
+  </div>
+  <h2>Table of Contents</h2>
+  <p>Use <code>&lt;toc&gt;</code> to insert an auto-generated table of contents:</p>
+  <nav class="toc" data-toc></nav>
+  <h2>Step-by-Step Guides</h2>
+  <div class="steps">
+    <div class="step">
+      <h3>Install Dependencies</h3>
+      <pre><code></code></pre>
+      <p>First, make sure you have Rust installed:</p>
+      <pre><code class="language-bash">    curl --proto &#39;=https&#39; --tlsv1.2 -sSf https://sh.rustup.rs | sh
+</code></pre>
+      <pre><code></code></pre>
+      <p>Verify the installation:</p>
+      <pre><code class="language-bash">    rustc --version
+    cargo --version
+</code></pre>
+    </div>
+    <div class="step">
+      <h3>Clone the Repository</h3>
+      <pre><code></code></pre>
+      <p>Clone the Bukvar repository from GitHub:</p>
+      <pre><code class="language-bash">    git clone https://github.com/glagolica/bukvar.git
+    cd bukvar
+</code></pre>
+    </div>
+    <div class="step">
+      <h3>Build the Project</h3>
+      <pre><code></code></pre>
+      <p>Build in release mode for optimal performance:</p>
+      <pre><code class="language-bash">    cargo build --release
+</code></pre>
+      <pre><code></code></pre>
+      <p>The binary will be available at <code>target/release/bukvar</code>.</p>
+    </div>
+    <div class="step">
+      <h3>Run Your First Parse</h3>
+      <pre><code></code></pre>
+      <p>Parse a markdown file:</p>
+      <pre><code class="language-bash">    ./target/release/bukvar parse examples/input/readme.md
+</code></pre>
+      <pre><code></code></pre>
+      <p>You should see JSON output of the parsed AST.</p>
+    </div>
+  </div>
+  <h2>Tabbed Code Blocks</h2>
+  <p>Show the same concept in multiple languages:</p>
+  <div class="tabs" data-tabs="JavaScript,Python,Rust,Go">
+    <pre><code class="language-js">  // JavaScript
+  function greet(name) {
+    console.log(`Hello, ${name}!`);
+  }
+
+greet(&quot;World&quot;);
+
+</code></pre>
+    <pre><code class="language-python"># Python
+def greet(name):
+    print(f&quot;Hello, {name}!&quot;)
+
+greet(&quot;World&quot;)
+</code></pre>
+    <pre><code class="language-rust">// Rust
+fn greet(name: &amp;str) {
+    println!(&quot;Hello, {}!&quot;, name);
+}
+
+fn main() {
+    greet(&quot;World&quot;);
+}
+</code></pre>
+    <pre><code class="language-go">// Go
+package main
+
+import &quot;fmt&quot;
+
+func greet(name string) {
+    fmt.Printf(&quot;Hello, %s!\n&quot;, name)
+}
+
+func main() {
+    greet(&quot;World&quot;)
+}
+</code></pre>
+  </div>
+  <h2>Code Block Highlighting</h2>
+  <p>Highlight specific lines to draw attention:</p>
+  <pre data-line="3, 7-9"><code class="language-rust">use std::collections::HashMap;
+
+fn main() {
+    let mut scores = HashMap::new();
+
+    // These lines are highlighted
+    scores.insert(&quot;Blue&quot;, 10);
+    scores.insert(&quot;Yellow&quot;, 50);
+    scores.insert(&quot;Red&quot;, 25);
+
+    for (key, value) in &amp;scores {
+        println!(&quot;{}: {}&quot;, key, value);
+    }
+}
+</code></pre>
+  <h2>Code Diffs</h2>
+  <p>Show changes between versions with diff highlighting:</p>
+  <pre data-line-add="6-8" data-line-remove="4-5"><code class="language-python">def calculate_total(items):
+    total = 0
+    for item in items:
+        # Old implementation (removed)
+        total = total + item.price
+        # New implementation (added)
+        discount = item.get_discount()
+        total += item.price * (1 - discount)
+    return total
+</code></pre>
+  <p>Another example showing a bug fix:</p>
+  <pre data-line-add="3" data-line-remove="2"><code class="language-javascript">function divide(a, b) {
+  return a / b;
+  if (b === 0) throw new Error(&quot;Division by zero&quot;);
+  return a / b;
+}
+</code></pre>
+  <h2>Line Numbers</h2>
+  <p>Add line numbers for easier reference:</p>
+  <pre class="line-numbers"><code class="language-kt">package com.example
+
+fun main() {
+    val message = &quot;Hello, Kotlin!&quot;
+    println(message)
+
+    val numbers = listOf(1, 2, 3, 4, 5)
+    numbers
+        .filter { it % 2 == 0 }
+        .map { it * 2 }
+        .forEach { println(it) }
+}
+</code></pre>
+  <h2>Combined Attributes</h2>
+  <p>You can combine multiple attributes:</p>
+  <pre class="line-numbers" data-line="5-7"><code class="language-typescript">interface User {
+  id: number;
+  name: string;
+  email: string;
+  // Highlighted section
+  preferences: {
+    theme: &quot;light&quot; | &quot;dark&quot;;
+    notifications: boolean;
+  };
+}
+
+function createUser(name: string, email: string): User {
+  return {
+    id: Date.now(),
+    name,
+    email,
+    preferences: {
+      theme: &quot;light&quot;,
+      notifications: true,
+    },
+  };
+}
+</code></pre>
+  <h2>Standard GFM Features</h2>
+  <h3>Tables</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th style="text-align:center">Status</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Alerts</td>
+        <td style="text-align:center">✅</td>
+        <td>All 5 types supported</td>
+      </tr>
+      <tr>
+        <td>Steps</td>
+        <td style="text-align:center">✅</td>
+        <td>Nested markdown works</td>
+      </tr>
+      <tr>
+        <td>Tabs</td>
+        <td style="text-align:center">✅</td>
+        <td>With named tabs</td>
+      </tr>
+      <tr>
+        <td>Line Highlighting</td>
+        <td style="text-align:center">✅</td>
+        <td>Single and ranges</td>
+      </tr>
+      <tr>
+        <td>Diffs</td>
+        <td style="text-align:center">✅</td>
+        <td>Plus and minus</td>
+      </tr>
+      <tr>
+        <td>Line Numbers</td>
+        <td style="text-align:center">✅</td>
+        <td>Boolean attribute</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>Task Lists</h3>
+  <ul>
+    <li>[x] Implement alert blockquotes</li>
+    <li>[x] Add steps container</li>
+    <li>[x] Create tabs element</li>
+    <li>[x] Support code highlighting</li>
+    <li>[x] Add diff syntax</li>
+    <li>[x] Enable line numbers</li>
+    <li>[ ] Add more examples</li>
+    <li>[ ] Write documentation</li>
+  </ul>
+  <h3>Math (if supported)</h3>
+  <p>Inline math: <span class="math math-inline">\(E = mc^2\)</span></p>
+  <p>Block math:</p>
+  <div class="math math-block">\[\int_{-\infty}^{\infty} e^{-x^2} dx = \sqrt{\pi}\]</div>
+  <h3>Footnotes</h3>
+  <p>Glagolica supports extended markdown  <p></p>
+ with many useful features  <p></p>
+.</p>
+  <p>  <p></p>
+: Extended markdown includes GFM and custom Glagolica extensions.</p>
+  <p>  <p></p>
+: See the full documentation for all supported features.</p>
+
+</div>

@@ -1,0 +1,59 @@
+[package]
+name = "pisac"
+version = "1.0.0"
+edition = "2021"
+authors = ["Glagolica"]
+description = "Ultra-fast zero-dependency AST to HTML renderer - part of Glagolica"
+license = "LGPL-3.0-or-later"
+readme = "README.md"
+repository = "https://github.com/glagolica/pisac"
+homepage = "https://github.com/glagolica/pisac"
+keywords = ["html", "renderer", "ast", "markdown", "glagolica"]
+categories = ["command-line-utilities", "rendering", "development-tools"]
+exclude = [".github/*", "target/*", "examples/*", "hooks/*"]
+
+# Zero external dependencies - everything is implemented from scratch!
+[dependencies]
+
+[dev-dependencies]
+# No dev dependencies either!
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.dev]
+opt-level = 0
+debug = true
+
+[profile.test]
+opt-level = 0
+debug = true
+
+[[bin]]
+name = "pisac"
+path = "src/main.rs"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+unused_unsafe = "deny"
+unused_import_braces = "deny"
+unused_lifetimes = "deny"
+keyword_idents_2018 = "deny"
+keyword_idents_2024 = "deny"
+missing_abi = "deny"
+future_incompatible = { level = "deny", priority = -1 }
+
+[workspace.lints.clippy]
+borrow_as_ptr = "deny"
+case_sensitive_file_extension_comparisons = "deny"
+cast_lossless = "deny"
+cast_ptr_alignment = "deny"
+match_bool = "deny"
+mut_mut = "deny"
+wildcard_dependencies = "deny"
+redundant_type_annotations = "deny"
+infinite_loop = "deny"

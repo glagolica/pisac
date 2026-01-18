@@ -1,0 +1,211 @@
+<div class="pisac" data-filepath="examples/input/installation-guide.md" data-type="markdown" data-lines="300" data-nodes="219">
+  <h1>Installation Guide</h1>
+  <p>Complete guide for setting up the development environment.</p>
+  <nav class="toc" data-toc></nav>
+  <h2>Prerequisites</h2>
+  <p>Before you begin, ensure your system meets these requirements:</p>
+  <div class="alert alert-note" role="alert">
+    <p>This guide assumes you&#39;re using a Unix-like operating system.</p>
+    <p>Windows users should use WSL2 for the best experience.</p>
+  </div>
+  <h3>Required Software</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Software</th>
+        <th>Version</th>
+        <th>Purpose</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Node.js</td>
+        <td>18.x or later</td>
+        <td>Runtime environment</td>
+      </tr>
+      <tr>
+        <td>npm</td>
+        <td>9.x or later</td>
+        <td>Package management</td>
+      </tr>
+      <tr>
+        <td>Git</td>
+        <td>2.30+</td>
+        <td>Version control</td>
+      </tr>
+      <tr>
+        <td>Docker</td>
+        <td>24.0+</td>
+        <td>Container runtime</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>Optional Tools</h3>
+  <ul>
+    <li><strong>VS Code</strong> - Recommended editor with extensions</li>
+    <li><strong>Postman</strong> - API testing</li>
+    <li><strong>TablePlus</strong> - Database management</li>
+  </ul>
+  <h2>Quick Start</h2>
+  <div class="steps">
+  </div>
+  <h3>Step 1: Clone the Repository</h3>
+  <pre><code class="language-bash">git clone https://github.com/example/project.git
+cd project
+</code></pre>
+  <div class="alert alert-tip" role="alert">
+    <p>Use SSH for cloning if you have SSH keys configured with GitHub.</p>
+    <p>This avoids entering credentials repeatedly.</p>
+  </div>
+  <h3>Step 2: Install Dependencies</h3>
+  <pre class="line-numbers" data-line="2"><code class="language-bash">npm install
+npm run bootstrap  # For monorepo setup
+</code></pre>
+  <p>If you encounter permission errors:</p>
+  <pre><code class="language-bash">sudo chown -R $USER ~/.npm
+npm cache clean --force
+npm install
+</code></pre>
+  <div class="alert alert-warning" role="alert">
+    <p>Never use <code>sudo npm install</code> - fix permissions instead!</p>
+  </div>
+  <h3>Step 3: Configure Environment</h3>
+  <p>Copy the example environment file:</p>
+  <pre><code class="language-bash">cp .env.example .env
+</code></pre>
+  <p>Edit <code>.env</code> with your configuration:</p>
+  <pre class="line-numbers" data-line="3-4"><code class="language-env"># Application
+NODE_ENV=development
+APP_PORT=3000
+API_URL=http://localhost:3000
+
+# Database
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=myapp_dev
+DB_USER=postgres
+DB_PASSWORD=your_password
+
+# External Services
+REDIS_URL=redis://localhost:6379
+</code></pre>
+  <div class="alert alert-important" role="alert">
+    <p>Never commit <code>.env</code> files to version control!</p>
+    <p>They contain sensitive credentials.</p>
+  </div>
+  <h3>Step 4: Database Setup</h3>
+  <div class="tabs" data-tabs="">
+    <p>PostgreSQL</p>
+    <p>SQLite</p>
+    <p>MySQL</p>
+  </div>
+  <h4>PostgreSQL Setup</h4>
+  <pre class="line-numbers"><code class="language-bash"># Create database
+createdb myapp_dev
+
+# Run migrations
+npm run db:migrate
+
+# Seed initial data
+npm run db:seed
+</code></pre>
+  <h4>SQLite Setup</h4>
+  <p>No additional setup required. The database file will be created automatically:</p>
+  <pre><code class="language-bash">npm run db:migrate
+</code></pre>
+  <h4>MySQL Setup</h4>
+  <pre><code class="language-bash">mysql -u root -p -e &quot;CREATE DATABASE myapp_dev&quot;
+npm run db:migrate
+</code></pre>
+  <h3>Step 5: Start Development Server</h3>
+  <pre><code class="language-bash">npm run dev
+</code></pre>
+  <p>You should see:</p>
+  <pre><code class="language-text">🚀 Server running at http://localhost:3000
+📦 API available at http://localhost:3000/api
+🔧 Admin panel at http://localhost:3000/admin
+</code></pre>
+  <h2>Docker Setup</h2>
+  <p>For containerized development:</p>
+  <pre class="line-numbers" data-line="8-12"><code class="language-yaml"># docker-compose.yml
+version: &quot;3.8&quot;
+services:
+  app:
+    build: .
+    ports:
+      - &quot;3000:3000&quot;
+    environment:
+      - NODE_ENV=development
+      - DB_HOST=db
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - db
+      - redis
+</code></pre>
+  <p>Run with:</p>
+  <pre><code class="language-bash">docker-compose up -d
+</code></pre>
+  <div class="alert alert-caution" role="alert">
+    <p>Docker Desktop on macOS has known performance issues with</p>
+    <p>mounted volumes. Consider using docker-sync or Mutagen.</p>
+  </div>
+  <h2>Troubleshooting</h2>
+  <h3>Common Issues</h3>
+  <div class="steps">
+  </div>
+  <h4>Port Conflicts</h4>
+  <p>Find and kill the process:</p>
+  <pre data-line="1"><code class="language-bash">lsof -i :3000
+kill -9 &lt;PID&gt;
+</code></pre>
+  <h4>Database Issues</h4>
+  <p>Reset the database:</p>
+  <pre class="line-numbers"><code class="language-bash">npm run db:drop
+npm run db:create
+npm run db:migrate
+npm run db:seed
+</code></pre>
+  <div class="alert alert-warning" role="alert">
+    <p>This will delete all data! Only use in development.</p>
+  </div>
+  <h4>Dependency Issues</h4>
+  <p>Clear caches and reinstall:</p>
+  <pre><code class="language-bash">- rm -rf node_modules
+- rm package-lock.json
++ rm -rf node_modules package-lock.json
+npm cache clean --force
+npm install
+</code></pre>
+  <h2>IDE Configuration</h2>
+  <h3>VS Code Extensions</h3>
+  <p>Recommended extensions for this project:</p>
+  <pre class="line-numbers"><code class="language-json">// .vscode/extensions.json
+{
+  &quot;recommendations&quot;: [
+    &quot;dbaeumer.vscode-eslint&quot;,
+    &quot;esbenp.prettier-vscode&quot;,
+    &quot;prisma.prisma&quot;,
+    &quot;bradlc.vscode-tailwindcss&quot;
+  ]
+}
+</code></pre>
+  <h3>Settings</h3>
+  <pre data-line="4-5"><code class="language-json">// .vscode/settings.json
+{
+  &quot;editor.formatOnSave&quot;: true,
+  &quot;editor.defaultFormatter&quot;: &quot;esbenp.prettier-vscode&quot;,
+  &quot;editor.codeActionsOnSave&quot;: {
+    &quot;source.fixAll.eslint&quot;: true
+  }
+}
+</code></pre>
+  <h2>Next Steps</h2>
+  <p>After completing setup:</p>
+  <p>1. Read the <a href="./architecture.md">Architecture Guide</a></p>
+  <p>2. Review <a href="./CONTRIBUTING.md">Contributing Guidelines</a></p>
+  <p>3. Join our <a href="https://discord.gg/example">Discord Community</a></p>
+  <div class="alert alert-note" role="alert">
+    <p>Having trouble? Open an issue or ask in Discord!</p>
+  </div>
+
+</div>

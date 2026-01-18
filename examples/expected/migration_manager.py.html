@@ -1,0 +1,162 @@
+<div class="pisac" data-filepath="examples/input/migration_manager.py" data-type="python" data-lines="448" data-nodes="184">
+  <div class="doc-comment doc-pydoc-google">
+    <p>    <p>Database migration manager for version-controlled schema changes.</p>
+    <p>This module provides tools for managing database migrations in a safe,</p>
+    <p>repeatable manner. Supports multiple database backends and maintains</p>
+    <p>migration history for rollback capabilities.</p>
+    <p>Usage:</p>
+    <blockquote>
+      <blockquote>
+        <blockquote>
+          <p>from migration_manager import MigrationRunner</p>
+          <p>runner = MigrationRunner(&quot;postgresql://localhost/mydb&quot;)</p>
+          <p>runner.migrate<em>to(&quot;20240115</em>add<em>users</em>table&quot;)</p>
+        </blockquote>
+      </blockquote>
+    </blockquote>
+</p>
+    <p></p>
+    <div class="doc-tag doc-tag-note">@note Always backup your database before running migrations in production!
+
+.. versionadded:: 2.0.0
+    Complete rewrite with async support.</div>
+  </div>
+  <div class="doc-comment doc-pydoc">
+    <p>    <p>Status of a migration.</p>
+</p>
+  </div>
+  <div class="doc-comment doc-pydoc-google">
+    <p>    <p>Represents a database migration.</p>
+</p>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-pydoc">
+    <p>    <p>Calculate checksum after initialization.</p>
+</p>
+  </div>
+  <div class="doc-comment doc-pydoc">
+    <p>    <p>Protocol for database connections.</p>
+    <p>Any database adapter must implement these methods to be compatible</p>
+    <p>with the migration runner.</p>
+    <p>Methods:</p>
+    <pre><code></code></pre>
+    <p>execute: Run a SQL statement.</p>
+    <pre><code></code></pre>
+    <p>begin_transaction: Start a new transaction.</p>
+    <pre><code></code></pre>
+    <p>commit: Commit the current transaction.</p>
+    <pre><code></code></pre>
+    <p>rollback: Rollback the current transaction.</p>
+</p>
+  </div>
+  <div class="doc-comment doc-pydoc">
+    <p>    <p>Execute a SQL statement.</p>
+</p>
+  </div>
+  <div class="doc-comment doc-pydoc">
+    <p>    <p>Start a new transaction.</p>
+</p>
+  </div>
+  <div class="doc-comment doc-pydoc">
+    <p>    <p>Commit the current transaction.</p>
+</p>
+  </div>
+  <div class="doc-comment doc-pydoc">
+    <p>    <p>Rollback the current transaction.</p>
+</p>
+  </div>
+  <div class="doc-comment doc-pydoc-google">
+    <p>    <p>Base exception for migration errors.</p>
+</p>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-pydoc">
+    <p>    <p>Raised when a migration&#39;s checksum doesn&#39;t match the recorded checksum.</p>
+    <p>This indicates the migration file was modified after being applied,</p>
+    <p>which could lead to inconsistent database state.</p>
+    <p>Warning:</p>
+    <pre><code></code></pre>
+    <p>Never modify a migration that has been applied to production!</p>
+    <pre><code></code></pre>
+    <p>Create a new migration instead.</p>
+</p>
+  </div>
+  <div class="doc-comment doc-pydoc-google">
+    <p>    <p>Manages database migrations.</p>
+    <p>The runner tracks applied migrations, validates checksums, and</p>
+    <p>provides safe migration and rollback operations.</p>
+</p>
+    <p></p>
+    <div class="doc-tag doc-tag-note">@note The runner creates a migrations tracking table automatically
+    on first use.
+
+See Also:
+    Migration: The migration data structure.
+    MigrationError: Errors that can occur during migration.
+
+.. versionchanged:: 2.1.0
+    Added support for async migrations.</div>
+  </div>
+  <div class="doc-comment doc-pydoc-google">
+    <p>    <p>Create a runner from a configuration file.</p>
+</p>
+    <p></p>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-pydoc-google">
+    <p>    <p>Discover migration files in a directory.</p>
+    <p>Scans the migrations directory for SQL files and parses them</p>
+    <p>into Migration objects. Files must follow the naming convention:</p>
+    <p><code>YYYYMMDD_NNN_name.sql</code></p>
+</p>
+    <p></p>
+    <p></p>
+    <div class="doc-tag doc-tag-todo">@todo * Support for Python migration files
+    * Support for reversible migration detection</div>
+  </div>
+  <div class="doc-comment doc-pydoc-google">
+    <p>    <p>Parse a migration file into a Migration object.</p>
+</p>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-pydoc-google">
+    <p>    <p>Apply all pending migrations.</p>
+</p>
+    <p></p>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-pydoc-google">
+    <p>    <p>Apply a single migration.</p>
+</p>
+  </div>
+  <div class="doc-comment doc-pydoc">
+    <p>    <p>Record a migration in the tracking table.</p>
+</p>
+  </div>
+  <div class="doc-comment doc-pydoc">
+    <p>    <p>INSERT INTO {self.table<em>name} (id, name, checksum, applied</em>at)</p>
+    <p>VALUES (?, ?, ?, ?)</p>
+</p>
+  </div>
+  <div class="doc-comment doc-pydoc-google">
+    <p>    <p>Rollback the most recently applied migration.</p>
+</p>
+    <p></p>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-pydoc">
+    <p>    <p>Rollback a single migration.</p>
+</p>
+  </div>
+  <div class="doc-comment doc-pydoc">
+    <p>    <p>Remove a migration from the tracking table.</p>
+</p>
+  </div>
+  <div class="doc-comment doc-pydoc-google">
+    <p>    <p>Get current migration status.</p>
+</p>
+    <p></p>
+    <p></p>
+  </div>
+
+</div>

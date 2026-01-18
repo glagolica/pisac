@@ -1,0 +1,138 @@
+<div class="pisac" data-filepath="examples/input/http-client.js" data-type="javascript" data-lines="288" data-nodes="131">
+  <div class="doc-comment doc-jsdoc">
+    <p>    <p>HTTP Client for REST API communication.</p>
+    <p>A lightweight HTTP client with retry logic, request/response</p>
+    <p>interceptors, and automatic JSON parsing.</p>
+</p>
+    <div class="doc-tag doc-tag-module">@module http-client</div>
+    <p></p>
+    <p></p>
+    <div class="doc-tag doc-tag-license">@license MIT</div>
+  </div>
+  <div class="doc-comment doc-jsdoc">
+    <p></p>
+    <p></p>
+    <p></p>
+    <p></p>
+    <p></p>
+    <p></p>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-jsdoc">
+    <p></p>
+    <p></p>
+    <p></p>
+    <p></p>
+    <p></p>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-jsdoc">
+    <p></p>
+    <p></p>
+    <p></p>
+    <p></p>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-jsdoc">
+    <p></p>
+    <div class="doc-param"><span class="param-name">config</span> <span class="param-type">RequestConfig</span> - The request configuration</div>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-jsdoc">
+    <p></p>
+    <div class="doc-param"><span class="param-name">response</span> <span class="param-type">Response</span> - The response object</div>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-jsdoc">
+    <p>    <p>HTTP Client class for making API requests.</p>
+</p>
+    <div class="doc-tag doc-tag-class">@class</div>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-jsdoc">
+    <p>    <p>Creates a new HTTP client instance.</p>
+</p>
+    <div class="doc-param"><span class="param-name">[options]</span> <span class="param-type">Object</span> - Client configuration</div>
+    <div class="doc-param"><span class="param-name">[options.baseURL=&#39;&#39;]</span> <span class="param-type">string</span> - Base URL for all requests</div>
+    <div class="doc-param"><span class="param-name">[options.timeout=30000]</span> <span class="param-type">number</span> - Default timeout</div>
+    <div class="doc-param"><span class="param-name">[options.headers]</span> <span class="param-type">Object.&lt;string, string&gt;</span> - Default headers</div>
+  </div>
+  <div class="doc-comment doc-jsdoc">
+    <p>    <p>Performs a GET request.</p>
+</p>
+    <div class="doc-param"><span class="param-name">url</span> <span class="param-type">string</span> - Request URL (appended to baseURL)</div>
+    <div class="doc-param"><span class="param-name">[config]</span> <span class="param-type">Object</span> - Additional request config</div>
+    <p></p>
+    <p></p>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-jsdoc">
+    <p>    <p>Performs a POST request.</p>
+</p>
+    <div class="doc-param"><span class="param-name">url</span> <span class="param-type">string</span> - Request URL</div>
+    <div class="doc-param"><span class="param-name">[data]</span> <span class="param-type">*</span> - Request body</div>
+    <div class="doc-param"><span class="param-name">[config]</span> <span class="param-type">Object</span> - Additional config</div>
+    <p></p>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-jsdoc">
+    <p>    <p>Performs a PUT request.</p>
+</p>
+    <div class="doc-param"><span class="param-name">url</span> <span class="param-type">string</span> - Request URL</div>
+    <div class="doc-param"><span class="param-name">[data]</span> <span class="param-type">*</span> - Request body</div>
+    <div class="doc-param"><span class="param-name">[config]</span> <span class="param-type">Object</span> - Additional config</div>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-jsdoc">
+    <p>    <p>Performs a DELETE request.</p>
+</p>
+    <div class="doc-param"><span class="param-name">url</span> <span class="param-type">string</span> - Request URL</div>
+    <div class="doc-param"><span class="param-name">[config]</span> <span class="param-type">Object</span> - Additional config</div>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-jsdoc">
+    <p>    <p>Core request method.</p>
+</p>
+    <div class="doc-tag doc-tag-private">@private</div>
+    <div class="doc-param"><span class="param-name">config</span> <span class="param-type">RequestConfig</span> - Full request configuration</div>
+    <p></p>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-jsdoc">
+    <p>    <p>Creates an HttpError object.</p>
+</p>
+    <div class="doc-tag doc-tag-private">@private</div>
+    <div class="doc-param"><span class="param-name">message</span> <span class="param-type">string</span> - Error message</div>
+    <div class="doc-param"><span class="param-name">[response]</span> <span class="param-type">Response</span> - Response if available</div>
+    <div class="doc-param"><span class="param-name">[config]</span> <span class="param-type">RequestConfig</span> - Request config</div>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-jsdoc">
+    <p>    <p>Manages request/response interceptors.</p>
+</p>
+    <div class="doc-tag doc-tag-class">@class</div>
+    <div class="doc-tag doc-tag-private">@private</div>
+  </div>
+  <div class="doc-comment doc-jsdoc">
+    <p></p>
+  </div>
+  <div class="doc-comment doc-jsdoc">
+    <p>    <p>Adds an interceptor.</p>
+</p>
+    <div class="doc-param"><span class="param-name">handler</span> <span class="param-type">Function</span> - Interceptor function</div>
+    <p></p>
+  </div>
+  <div class="doc-comment doc-jsdoc">
+    <p>    <p>Removes an interceptor.</p>
+</p>
+    <div class="doc-param"><span class="param-name">id</span> <span class="param-type">number</span> - Interceptor ID from use()</div>
+  </div>
+  <div class="doc-comment doc-jsdoc">
+    <p>    <p>Creates a pre-configured HTTP client instance.</p>
+</p>
+    <div class="doc-param"><span class="param-name">config</span> <span class="param-type">Object</span> - Client configuration</div>
+    <p></p>
+    <p></p>
+  </div>
+
+</div>
